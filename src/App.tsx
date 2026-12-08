@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore, type ComponentType } from 'react'
 import { Sidebar, type Page } from './components/Sidebar'
 import { Dashboard } from './screens/Dashboard'
+import { Fuel } from './screens/Fuel'
 import { Landing } from './screens/Landing'
 import { Settings } from './screens/Settings'
 import { VehicleDetail, VehicleDetailV2 } from './screens/VehicleDetail'
@@ -20,6 +21,8 @@ function route(hash: string): [Page, ComponentType, string?] {
   if (hash === '#/vehicles/GE-482-KT') return ['Vehicles', VehicleDetail]
   if (hash === '#/vehicles/GE-482-KT/v2') return ['Vehicles', VehicleDetailV2, 'self-stretch bg-[var(--color-bg-subtle)]']
   if (hash === '#/settings') return ['Settings', Settings]
+  // The map runs to the sidebar, the right edge and the bottom: <main> keeps only its top padding.
+  if (hash === '#/fuel') return ['Fuel', Fuel, 'h-screen px-0 pb-0']
   return ['Dashboard', Dashboard]
 }
 

@@ -1,9 +1,20 @@
 // Figma: "Filter Chip" (3:179), State=Selected / Default
-export function FilterChip({ label, count, selected = false }: { label: string; count: string; selected?: boolean }) {
+export function FilterChip({
+  label,
+  count,
+  selected = false,
+  onClick,
+}: {
+  label: string
+  count: string
+  selected?: boolean
+  onClick?: () => void
+}) {
   return (
     <button
       type="button"
       aria-pressed={selected}
+      onClick={onClick}
       // Inset outline: like the Figma stroke, it must not change the 36px height.
       className={`flex cursor-pointer items-center gap-[var(--space-200)] rounded-[var(--radius-full)] px-[var(--space-300)] py-[var(--space-200)] whitespace-nowrap ${
         selected
